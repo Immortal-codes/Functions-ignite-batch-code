@@ -1,0 +1,75 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+// -----------------------------
+// 1. Pass by Value
+void passByValue(int x) {
+    x = x + 10;
+    cout << "Inside passByValue: " << x << endl;
+}
+
+// 2. Pass by Reference
+void passByReference(int &x) {
+    x = x + 10;
+    cout << "Inside passByReference: " << x << endl;
+}
+
+// 3. Pass by Pointer
+void passByPointer(int *x) {
+    *x = *x + 10;
+    cout << "Inside passByPointer: " << *x << endl;
+}
+
+// 4. Default Arguments
+void greet(string name = "Guest", string message = "Welcome!") {
+    cout << message << " " << name << endl;
+}
+
+// 5. Inline Function
+inline int square(int x) {
+    return x * x;
+}
+
+// 6. Lambda Function
+void lambdaDemo() {
+    auto add = [](int a, int b) { return a + b; };
+    auto print = [](string msg) { cout << msg << endl; };
+
+    cout << "Lambda add(5, 10): " << add(5, 10) << endl;
+    print("This is a lambda function example!");
+}
+
+int main() {
+    cout << "---- Pass by Value ----" << endl;
+    int a = 5;
+    cout << "Before: " << a << endl;
+    passByValue(a);
+    cout << "After: " << a << endl << endl;
+
+    cout << "---- Pass by Reference ----" << endl;
+    int b = 5;
+    cout << "Before: " << b << endl;
+    passByReference(b);
+    cout << "After: " << b << endl << endl;
+
+    cout << "---- Pass by Pointer ----" << endl;
+    int c = 5;
+    cout << "Before: " << c << endl;
+    passByPointer(&c);
+    cout << "After: " << c << endl << endl;
+
+    cout << "---- Default Arguments ----" << endl;
+    greet();                          // Default arguments used
+    greet("Rajan");                   // One argument
+    greet("Alice", "Hello");          // Both arguments
+    cout << endl;
+
+    cout << "---- Inline Function ----" << endl;
+    cout << "Square of 6: " << square(6) << endl;
+    cout << endl;
+
+    cout << "---- Lambda Functions ----" << endl;
+    lambdaDemo();
+
+    return 0;
+}
